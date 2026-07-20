@@ -1,0 +1,29 @@
+# Automated DCF Evaluator
+
+A Python tool that pulls a public company's financials and builds a discounted cash flow (DCF) valuation.
+
+## Project stages
+
+1. **Pull data** (`src/step1_pull_data.py`) — pull one company's key financials using `yfinance` and print them. *You are here.*
+2. **Clean and structure the data** — turn raw statements into a clean historical table (revenue, EBITDA, FCF, etc.)
+3. **Project forward** — forecast revenue/margins/FCF 5 years out based on historical trends
+4. **Discount cash flows** — apply WACC to get enterprise value and implied share price
+5. **Polish** — sensitivity tables, charts, maybe a Streamlit dashboard
+
+## Setup
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Run
+
+```bash
+python src/step1_pull_data.py
+```
+
+## Log
+
+- 2026-07-20: Project started. Step 1 script pulls AAPL's income statement and key stats via yfinance.
