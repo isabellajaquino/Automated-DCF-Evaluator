@@ -4,8 +4,8 @@ A Python tool that pulls a public company's financials and builds a discounted c
 
 ## Project stages
 
-1. **Pull data** (`src/step1_pull_data.py`) — pull one company's key financials using `yfinance` and print them. *You are here.*
-2. **Clean and structure the data** — turn raw statements into a clean historical table (revenue, EBITDA, FCF, etc.)
+1. **Pull data** (`src/step1_pull_data.py`) — pull one company's key financials using `yfinance` and print them. ✅
+2. **Clean and structure the data** (`src/step2_clean_data.py`) — turn raw statements into a clean historical table (revenue, EBITDA, FCF, margins, growth). *You are here.*
 3. **Project forward** — forecast revenue/margins/FCF 5 years out based on historical trends
 4. **Discount cash flows** — apply WACC to get enterprise value and implied share price
 5. **Polish** — sensitivity tables, charts, maybe a Streamlit dashboard
@@ -22,8 +22,10 @@ pip install -r requirements.txt
 
 ```bash
 python src/step1_pull_data.py
+python src/step2_clean_data.py
 ```
 
 ## Log
 
 - 2026-07-20: Project started. Step 1 script pulls AAPL's income statement and key stats via yfinance.
+- 2026-07-20: Step 2 added — cleans raw statements into a historical Revenue/EBITDA/FCF table with margins and growth rates, saved to `data/AAPL_historical_summary.csv`.
