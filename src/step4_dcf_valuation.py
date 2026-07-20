@@ -38,8 +38,22 @@ def present_value_of_terminal_value(last_fcf, discount_rate, terminal_growth_rat
     return terminal_value / (1 + discount_rate) ** years_out
 
 
-def run_dcf(ticker, discount_rate=DISCOUNT_RATE, terminal_growth_rate=TERMINAL_GROWTH_RATE):
-    forecast, _assumptions = build_forecast(ticker)
+def run_dcf(
+    ticker,
+    discount_rate=DISCOUNT_RATE,
+    terminal_growth_rate=TERMINAL_GROWTH_RATE,
+    forecast=None,
+    info=None,
+):
+    """
+    forecast and info can be passed in to skip re-fetching from yfinance --
+    useful for step 5, which runs this dozens of times over a grid of
+    assumptions and would otherwise hit the network on every call.
+    """
+    if forecast is None:
+        forecast, _assumptions = build_forecast(ticker)
+    if info is None:
+        info = yf.Ticker(ticker).info
 
     pv_fcf = present_value_of_forecast(forecast, discount_rate)
     last_fcf = forecast["Free Cash Flow"].iloc[-1]
@@ -49,7 +63,6 @@ def run_dcf(ticker, discount_rate=DISCOUNT_RATE, terminal_growth_rate=TERMINAL_G
 
     enterprise_value = pv_fcf + pv_terminal
 
-    info = yf.Ticker(ticker).info
     total_debt = info.get("totalDebt") or 0
     total_cash = info.get("totalCash") or 0
     shares_outstanding = info.get("sharesOutstanding")
