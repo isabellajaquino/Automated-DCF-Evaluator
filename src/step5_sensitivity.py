@@ -20,12 +20,15 @@ WACC_RANGE = np.arange(0.07, 0.115, 0.01)              # 7% to 11%
 TERMINAL_GROWTH_RANGE = np.arange(0.015, 0.04, 0.005)  # 1.5% to 3.5%
 
 
-def build_sensitivity_table(ticker):
+def build_sensitivity_table(ticker, forecast=None, info=None):
     # Fetch the forecast and company info ONCE, then reuse them across
     # every combination below -- otherwise this would hit the yfinance
-    # API 25 times for data that never changes.
-    forecast, _assumptions = build_forecast(ticker)
-    info = yf.Ticker(ticker).info
+    # API 25 times for data that never changes. Callers that already have
+    # this data (like the dashboard) can pass it in directly.
+    if forecast is None:
+        forecast, _assumptions = build_forecast(ticker)
+    if info is None:
+        info = yf.Ticker(ticker).info
 
     rows = {}
     for wacc in WACC_RANGE:
